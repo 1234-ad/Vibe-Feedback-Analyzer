@@ -1,42 +1,79 @@
-# Vibecoding Assignments
+# Vibe Feedback Analyzer
 
-This repository contains two assignments showcasing different aspects of web development and creative coding.
+A sophisticated, dynamic web application for real-time sentiment analysis of user feedback. Built with pure HTML, CSS, and JavaScript to demonstrate advanced frontend development techniques, complex algorithms, and interactive user experiences.
 
-## Assignment A - UPI Payment Flow
+## What it does
 
-A comprehensive UPI payment system implementation.
+- **Real-time Analysis**: Analyzes feedback as you type, providing instant vibe scores
+- **Advanced Sentiment Detection**: Uses weighted keyword analysis with intensity levels (high/medium/low)
+- **Emotion Recognition**: Detects emotions like joy, anger, sadness, fear, surprise, disgust
+- **Interactive Visualizations**: Animated progress bars, circular gauge, and dynamic charts
+- **Word Frequency Analysis**: Tracks and displays most common words
+- **Personalized Suggestions**: Generates contextual feedback based on analysis
+- **Analysis History**: Saves previous analyses locally with timestamps
+- **Dark/Light Mode**: Toggle between themes with persistent preference
+- **Export Functionality**: Download analysis results as JSON
+- **Responsive Design**: Works seamlessly on all device sizes
 
-[Hosted Demo](https://your-upi-hosted-url.com) | [Assignment A Folder](./assignment-a/)
+## Why I built it
 
-## Assignment B - Vibe Feedback Analyzer
+This tool showcases:
 
-A creative sentiment analysis tool that determines the "vibe" of user feedback.
+- **Creativity**: Innovative real-time feedback analysis with emotional intelligence
+- **Code Quality**: Modular, well-structured JavaScript with advanced algorithms
+- **Problem-Solving**: Complex sentiment analysis without external libraries
+- **User Experience**: Smooth animations, real-time updates, and intuitive interactions
+- **Performance**: Efficient text processing and DOM manipulation
+- **Accessibility**: Keyboard navigation and screen reader support
+- **Data Persistence**: Local storage for history and preferences
 
-[Hosted Demo](https://your-vibe-hosted-url.com) | [Assignment B Folder](./assignment-b/)
+## Features
 
-## Project Structure
+- Real-time sentiment analysis with live updates
+- Intensity-based keyword weighting (high/medium/low)
+- Emotion detection and categorization
+- Animated circular gauge for overall vibe score
+- Progress bars with smooth transitions
+- Keyword highlighting with sentiment colors
+- Contextual suggestions based on analysis
+- Analysis history with local storage
+- Dark/light mode toggle
+- Export results to JSON
+- Responsive design with CSS Grid and Flexbox
+- No external dependencies
 
-```
-/
-├── assignment-a/          # UPI Payment Flow project
-│   ├── index.html
-│   ├── styles.css
-│   ├── script.js
-│   └── README.md
-├── assignment-b/          # Vibe Feedback Analyzer
-│   ├── index.html
-│   ├── styles.css
-│   ├── script.js
-│   └── README.md
-└── README.md             # This file
-```
+## How to use
 
-## Technologies
+1. Open `index.html` in a modern web browser
+2. Start typing feedback in the textarea
+3. Watch real-time analysis update as you type
+4. Click "Analyze Vibe" for detailed breakdown
+5. View suggestions and export results if needed
+6. Toggle dark mode or clear history as desired
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
+## Technical Highlights
 
-## Getting Started
+- **Algorithm Complexity**: Weighted sentiment scoring with intensity multipliers
+- **Real-time Processing**: Debounced input handling for performance
+- **Animation System**: CSS transitions and JavaScript-driven animations
+- **State Management**: Complex state handling with local storage persistence
+- **Modular Architecture**: Separated concerns for analysis, UI, and data management
+- **Error Handling**: Graceful degradation and user feedback
+- **Performance Optimization**: Efficient DOM updates and memory management
 
-Each assignment is self-contained. Navigate to the respective folder and open `index.html` in a web browser to run the application.
+## Demo
+
+[Hosted Link](https://your-hosted-url.com) (Replace with actual hosted URL)
+
+## Technologies Used
+
+- HTML5 (Semantic markup, accessibility features)
+- CSS3 (Flexbox, Grid, Animations, Dark mode, Responsive design)
+- Vanilla JavaScript (ES6+, Async operations, Local storage, DOM manipulation)
+
+## Browser Support
+
+- Chrome 70+
+- Firefox 65+
+- Safari 12+
+- Edge 79+
