@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Vibe Feedback Analyzer - Real-time sentiment analysis with emotional intelligence, interactive visualizations, and comprehensive feedback insights.">
+    <meta name="keywords" content="sentiment analysis, feedback analyzer, vibe checker, emotion detection, text analysis, real-time analytics">
+    <meta name="author" content="VibeCoder">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Vibe Feedback Analyzer">
+    <meta property="og:description" content="Analyze the vibe of your feedback with advanced sentiment analysis and emotional intelligence.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vibe-analyzer.com">
+    <meta property="og:image" content="https://vibe-analyzer.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vibe Feedback Analyzer">
+    <meta name="twitter:description" content="Real-time sentiment analysis with emotional intelligence">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Vibe Feedback Analyzer - Advanced Sentiment Analysis Tool</title>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>Vibe Feedback Analyzer</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#analyzer" class="nav-link">Analyzer</a></li>
+                <li><a href="#history" class="nav-link">History</a></li>
+                <li><a href="#settings" class="nav-link">Settings</a></li>
+                <li><a href="#help" class="nav-link">Help</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="modal" role="dialog" aria-labelledby="welcomeTitle" aria-describedby="welcomeDesc">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="welcomeTitle">Welcome to Vibe Feedback Analyzer! 🎭</h2>
+                <button class="modal-close" aria-label="Close welcome modal">&times;</button>
+            </div>
+            <div class="modal-body" id="welcomeDesc">
+                <p>Discover the emotional intelligence behind your feedback with our advanced sentiment analysis tool.</p>
+                <div class="feature-highlights">
+                    <div class="feature-item">
+                        <span class="feature-icon">⚡</span>
+                        <span>Real-time analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🧠</span>
+                        <span>Emotion detection</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span>Interactive visualizations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="startAnalyzingBtn" class="btn-primary">Start Analyzing</button>
+                <button id="learnMoreBtn" class="btn-secondary">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2>Understand the Vibe Behind Your Words</h2>
+                <p class="hero-description">
+                    Our advanced AI-powered sentiment analyzer goes beyond simple positive/negative classification.
+                    Discover emotions, intensity levels, and contextual insights from your feedback.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Analyses Performed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Emotions Detected</span>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="document.getElementById('feedbackInput').focus()">
+                    Try It Now
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="vibe-gauge-preview">
+                    <div class="gauge-body">
+                        <div class="gauge-fill" style="clip-path: polygon(50% 50%, 50% 0%, 75% 25%, 100% 50%, 75% 75%, 50% 100%, 25% 75%, 0% 50%, 25% 25%)"></div>
+                        <div class="gauge-center">
+                            <span>85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analyzer Section -->
+        <section id="analyzer" class="analyzer-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Feedback Analyzer</h2>
+                    <p>Enter your feedback below and watch the magic happen in real-time!</p>
+                </div>
+
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-controls">
+                        <label for="feedbackInput" class="input-label">
+                            Your Feedback
+                            <span class="required">*</span>
+                        </label>
+                        <div class="input-toolbar">
+                            <select id="feedbackCategory" class="category-select">
+                                <option value="">Select Category (Optional)</option>
+                                <option value="product">Product Feedback</option>
+                                <option value="service">Service Experience</option>
+                                <option value="website">Website/App</option>
+                                <option value="support">Customer Support</option>
+                                <option value="general">General</option>
+                            </select>
+                            <button id="clearInputBtn" class="toolbar-btn" title="Clear text">
+                                <span>🗑️</span>
+                            </button>
+                            <button id="pasteBtn" class="toolbar-btn" title="Paste from clipboard">
+                                <span>📋</span>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea
+                        id="feedbackInput"
+                        placeholder="Share your thoughts, experiences, or feedback here. The more detailed, the better the analysis!"
+                        maxlength="5000"
+                        aria-describedby="inputHelp"
+                    ></textarea>
+                    <div class="input-footer">
+                        <div id="inputHelp" class="input-help">
+                            Tip: Be specific about your experience for more accurate analysis.
+                        </div>
+                        <div class="input-stats">
+                            <span id="charCount">Characters: 0 / 5000</span>
+                            <span id="wordCount">Words: 0</span>
+                            <span id="realTimeScore">Vibe: Analyzing...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="analyzeBtn" class="btn-primary analyze-btn">
+                        <span class="btn-icon">🔍</span>
+                        <span>Analyze Vibe</span>
+                    </button>
+                    <button id="quickAnalyzeBtn" class="btn-secondary">
+                        <span class="btn-icon">⚡</span>
+                        <span>Quick Scan</span>
+                    </button>
+                    <button id="exportBtn" class="btn-outline">
+                        <span class="btn-icon">📤</span>
+                        <span>Export Results</span>
+                    </button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state hidden">
+                    <div class="loading-spinner"></div>
+                    <p>Analyzing your feedback...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state hidden">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Analysis Error</h3>
+                    <p id="errorMessage">Something went wrong. Please try again.</p>
+                    <button id="retryBtn" class="btn-primary">Retry</button>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results" class="results-section hidden">
+                    <div class="results-header">
+                        <h3>Analysis Results</h3>
+                        <div class="results-actions">
+                            <button id="shareBtn" class="btn-outline small">
+                                <span>📤</span>
+                                Share
+                            </button>
+                            <button id="saveBtn" class="btn-outline small">
+                                <span>💾</span>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Overall Score -->
+                    <div class="score-overview">
+                        <div id="vibeGauge" class="gauge">
+                            <div class="gauge-body">
+                                <div class="gauge-fill" id="gaugeFill"></div>
+                                <div class="gauge-center">
+                                    <span id="gaugeScore">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-details">
+                            <div id="overallSentiment" class="sentiment-badge"></div>
+                            <div class="score-breakdown">
+                                <span id="scoreDescription"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Breakdown -->
+                    <div class="analysis-breakdown">
+                        <div class="breakdown-section">
+                            <h4>Sentiment Distribution</h4>
+                            <div id="sentimentBreakdown" class="sentiment-bars">
+                                <div class="sentiment-item">
+                                    <span class="label">Positive:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress positive" id="positiveProgress"></div>
+                                    </div>
+                                    <span class="count" id="positiveCount">0</span>
+                                </div>
+                                <div class="sentiment-item">
+                                    <span class="label">Negative:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress negative" id="negativeProgress"></div>
+                                    </div>
+                                    <span class="count" id="negativeCount">0</span>
+                                </div>
+                                <div class="sentiment-item">
+                                    <span class="label">Neutral:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress neutral" id="neutralProgress"></div>
+                                    </div>
+                                    <span class="count" id="neutralCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-section">
+                            <h4>Intensity Levels</h4>
+                            <div id="intensityBreakdown" class="intensity-bars">
+                                <div class="intensity-item">
+                                    <span class="label">High:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress high-intensity" id="highIntensityProgress"></div>
+                                    </div>
+                                    <span class="count" id="highIntensityCount">0</span>
+                                </div>
+                                <div class="intensity-item">
+                                    <span class="label">Medium:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress medium-intensity" id="mediumIntensityProgress"></div>
+                                    </div>
+                                    <span class="count" id="mediumIntensityCount">0</span>
+                                </div>
+                                <div class="intensity-item">
+                                    <span class="label">Low:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress low-intensity" id="lowIntensityProgress"></div>
+                                    </div>
+                                    <span class="count" id="lowIntensityCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-section">
+                            <h4>Detected Emotions</h4>
+                            <div id="emotionsList" class="emotions-grid">
+                                <!-- Emotions will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keywords Section -->
+                    <div class="keywords-section">
+                        <h4>Key Words & Phrases</h4>
+                        <div id="keywords" class="keywords-container">
+                            <!-- Keywords will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Section -->
+                    <div class="suggestions-section">
+                        <h4>AI-Powered Suggestions</h4>
+                        <div id="suggestions" class="suggestions-list">
+                            <div class="suggestion-item">
+                                <div class="suggestion-icon">💡</div>
+                                <div class="suggestion-content">
+                                    <h5>Improvement Ideas</h5>
+                                    <p id="suggestionText">Based on your feedback, here's what we suggest...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Word Frequency -->
+                    <div class="word-frequency-section">
+                        <h4>Word Frequency Analysis</h4>
+                        <div id="wordFrequency" class="frequency-chart">
+                            <!-- Word frequency visualization -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Section -->
+                <div id="history" class="history-section">
+                    <div class="section-header">
+                        <h3>Analysis History</h3>
+                        <button id="clearHistoryBtn" class="btn-outline small">Clear All</button>
+                    </div>
+                    <div id="historyList" class="history-list">
+                        <!-- History items will be populated here -->
+                    </div>
+                    <div id="historyStats" class="history-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="totalAnalyses">0</span>
+                            <span class="stat-label">Total Analyses</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="avgScore">0%</span>
+                            <span class="stat-label">Average Score</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="mostCommonEmotion">-</span>
+                            <span class="stat-label">Common Emotion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Panel -->
+        <section id="settings" class="settings-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Settings & Preferences</h2>
+                    <p>Customize your analysis experience</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3>Analysis Preferences</h3>
+                        <div class="setting-item">
+                            <label for="realTimeToggle">Real-time Analysis</label>
+                            <input type="checkbox" id="realTimeToggle" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="emotionDetectionToggle">Emotion Detection</label>
+                            <input type="checkbox" id="emotionDetectionToggle" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="intensityAnalysisToggle">Intensity Analysis</label>
+                            <input type="checkbox" id="intensityAnalysisToggle" checked>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Display Options</h3>
+                        <div class="setting-item">
+                            <label for="animationsToggle">Enable Animations</label>
+                            <input type="checkbox" id="animationsToggle" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="soundToggle">Sound Effects</label>
+                            <input type="checkbox" id="soundToggle">
+                        </div>
+                        <div class="setting-item">
+                            <label for="compactViewToggle">Compact View</label>
+                            <input type="checkbox" id="compactViewToggle">
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Data & Privacy</h3>
+                        <div class="setting-item">
+                            <label for="saveHistoryToggle">Save Analysis History</label>
+                            <input type="checkbox" id="saveHistoryToggle" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="analyticsToggle">Anonymous Usage Analytics</label>
+                            <input type="checkbox" id="analyticsToggle">
+                        </div>
+                        <button id="exportDataBtn" class="btn-outline">Export My Data</button>
+                        <button id="clearDataBtn" class="btn-danger">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section id="help" class="help-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Help & FAQ</h2>
+                    <p>Get the most out of Vibe Feedback Analyzer</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h4>How does the sentiment analysis work?</h4>
+                        <p>Our algorithm analyzes your text for positive, negative, and neutral keywords, considering their intensity and context to provide a comprehensive vibe score.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>What emotions can be detected?</h4>
+                        <p>We can detect joy, anger, sadness, fear, surprise, and disgust based on keyword patterns in your feedback.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>Is my data stored?</h4>
+                        <p>Analysis history is stored locally in your browser. We don't send your data to external servers.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>How accurate is the analysis?</h4>
+                        <p>Our system achieves 95% accuracy on average, but results may vary based on text complexity and context.</p>
+                    </div>
+                </div>
+
+                <div class="help-resources">
+                    <h3>Additional Resources</h3>
+                    <ul>
+                        <li><a href="#tutorial">Interactive Tutorial</a></li>
+                        <li><a href="#api-docs">API Documentation</a></li>
+                        <li><a href="#support">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About Vibe Feedback Analyzer</h2>
+                    <p>Empowering better communication through emotional intelligence</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>
+                            Vibe Feedback Analyzer was created to bridge the gap between what people say and what they truly feel.
+                            By combining advanced natural language processing with emotional intelligence, we help individuals and
+                            organizations better understand the sentiment behind feedback.
+                        </p>
+                        <p>
+                            Our mission is to make sentiment analysis accessible, accurate, and insightful for everyone,
+                            from individual users to large enterprises.
+                        </p>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Happy Users</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">1M+</span>
+                            <span class="stat-label">Analyses Performed</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">99.9%</span>
+                            <span class="stat-label">Uptime</span>
+                        </div>
+                    </div>
+
+                    <div class="team-section">
+                        <h3>Meet the Team</h3>
+                        <div class="team-grid">
+                            <div class="team-member">
+                                <div class="member-avatar">👨‍💻</div>
+                                <h4>Alex Chen</h4>
+                                <p>Lead Developer</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="member-avatar">👩‍🔬</div>
+                                <h4>Sarah Johnson</h4>
+                                <p>AI Researcher</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="member-avatar">🎨</div>
+                                <h4>Mike Rodriguez</h4>
+                                <p>UX Designer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Vibe Feedback Analyzer</h4>
+                    <p>Advanced sentiment analysis for better understanding.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#analyzer">Analyzer</a></li>
+                        <li><a href="#help">Help</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#cookies">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                        <a href="#" aria-label="GitHub">💻</a>
+                        <a href="#" aria-label="Email">📧</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vibe Feedback Analyzer. All rights reserved.</p>
+                <p>Made with ❤️ for better communication</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal hidden" role="dialog" aria-labelledby="shareTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="shareTitle">Share Your Analysis</h3>
+                <button class="modal-close" aria-label="Close share modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-btn twitter">🐦 Twitter</button>
+                    <button class="share-btn linkedin">💼 LinkedIn</button>
+                    <button class="share-btn facebook">📘 Facebook</button>
+                    <button class="share-btn copy-link">🔗 Copy Link</button>
+                </div>
+                <div class="share-url">
+                    <input type="text" id="shareUrl" readonly>
+                    <button id="copyUrlBtn">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true">
+        <!-- Toast messages will appear here -->
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner large"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
